@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Quick Capture",
+  "version": "1.0.0",
+  "description": "Chụp vùng màn hình và gửi đến Gemini bằng tài khoản Google đã đăng nhập, hiển thị kết quả ngay trên trang.",
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "host_permissions": ["https://gemini.google.com/*"],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Gemini Quick Capture"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/result-panel.js", "content/selection-overlay.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["content/gemini-bridge.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "capture-region": {
+      "suggested_key": { "default": "Alt+Q" },
+      "description": "Chụp vùng màn hình và gửi đến Gemini"
+    }
+  },
+  "options_page": "options/options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["content/panel.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
