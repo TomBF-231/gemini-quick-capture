@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Quick Capture - Cài đặt</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Gemini Quick Capture</h1>
+
+    <section>
+      <h2>Phím tắt</h2>
+      <p>Hiện tại: <strong id="shortcut"></strong></p>
+      <p class="hint">Chrome không cho extension tự đổi phím tắt. Mở <code>chrome://extensions/shortcuts</code> để thay đổi.</p>
+    </section>
+
+    <form id="form">
+      <section>
+        <h2>Gemini</h2>
+        <label>Prompt mặc định
+          <textarea id="prompt" rows="4"></textarea>
+        </label>
+        <label>Thời gian chờ tối đa (giây)
+          <input id="timeoutSec" type="number" min="30" max="300">
+        </label>
+      </section>
+
+      <section>
+        <h2>Khung kết quả</h2>
+        <label class="row">
+          <input id="showPanel" type="checkbox"> Hiển thị khung kết quả
+        </label>
+        <label>Tự đóng sau (giây, 0 = không tự đóng)
+          <input id="autoCloseSec" type="number" min="0" max="300">
+        </label>
+        <label>Cỡ chữ (px)
+          <input id="fontSize" type="number" min="10" max="24">
+        </label>
+        <label>Chiều rộng khung (px)
+          <input id="panelWidth" type="number" min="260" max="600">
+        </label>
+        <label>Chiều cao tối đa nội dung (px)
+          <input id="panelMaxHeight" type="number" min="120" max="700">
+        </label>
+        <label>Độ trong suốt
+          <input id="opacity" type="range" min="0.3" max="1" step="0.05">
+        </label>
+        <label>Giao diện
+          <select id="theme">
+            <option value="light">Sáng</option>
+            <option value="dark">Tối</option>
+          </select>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button type="submit">Lưu</button>
+        <button type="button" id="reset" class="ghost">Khôi phục mặc định</button>
+      </div>
+      <p id="saved" class="hint"></p>
+    </form>
+
+    <section>
+      <h2>Kiểm tra kết nối</h2>
+      <button id="test" type="button">Test Connection</button>
+      <ul id="checks"></ul>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+:host {
+  all: initial;
+}
+
+.card {
+  --alpha: 0.95;
+  --font-size: 14px;
+  box-sizing: border-box;
+  width: 360px;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: var(--font-size);
+  line-height: 1.5;
+  color: #1f2328;
+  background: rgba(255, 255, 255, var(--alpha));
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.card.dark {
+  color: #e6edf3;
+  background: rgba(30, 30, 34, var(--alpha));
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: move;
+  user-select: none;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.2);
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #4f8cff;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+.badge[data-status='DONE'] { background: #1a9e5c; }
+.badge[data-status='ERROR'] { background: #d93025; }
+.badge[data-status='THINKING'] { background: #8e44ec; }
+.badge[data-status='QUEUED'] { background: #6b7280; }
+
+.body {
+  padding: 12px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.body.error {
+  color: #d93025;
+}
+
+.spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(127, 127, 127, 0.2);
+}
+
+.btn {
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #4f8cff;
+  color: #fff;
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn.ghost {
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(127, 127, 127, 0.4);
+}
